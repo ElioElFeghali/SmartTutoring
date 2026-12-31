@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LAU Tutoring - Sign In</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="login-page">
+<div class="login-box">
+    <h1>LAU Tutoring</h1>
+    <p class="muted">Choose your role and enter your ID.</p>
+
+    <form id="loginForm">
+        <label>Role</label>
+        <select id="role">
+            <option value="student">Student</option>
+            <option value="tutor">Tutor</option>
+            <option value="coordinator">Coordinator</option>
+        </select>
+
+        <label>User ID</label>
+        <input type="number" id="userId" required>
+
+        <button type="submit">Sign in</button>
+        <p id="errorMsg" class="error"></p>
+    </form>
+
+   <!-- <p class="muted small">Demo IDs: <span id="demoIds"></span></p> -->
+</div>
+
+<script src="js/common.js"></script>
+<script src="js/login.js"></script>
+</body>
+</html>

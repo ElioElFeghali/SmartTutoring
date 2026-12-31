@@ -1,0 +1,148 @@
+DROP DATABASE IF EXISTS tutoring_db;
+CREATE DATABASE tutoring_db;
+
+USE tutoring_db;
+
+
+CREATE TABLE DEPARTMENT (
+    departmentID INT,
+    name VARCHAR(100) NOT NULL,
+    PRIMARY KEY (departmentID),
+    UNIQUE (name)
+);
+
+CREATE TABLE STUDENT (
+    studentID INT,
+    fName VARCHAR(50) NOT NULL,
+    lName VARCHAR(50) NOT NULL,
+    PRIMARY KEY (studentID)
+);
+
+CREATE TABLE TUTOR (
+    tutorID INT,
+    fName VARCHAR(50) NOT NULL,
+    lName VARCHAR(50) NOT NULL,
+    major VARCHAR(100) NOT NULL,
+    gpa DECIMAL(3, 2) NOT NULL CHECK (gpa >= 0.00 AND gpa <= 4.00),
+    PRIMARY KEY (tutorID)
+);
+
+CREATE TABLE ROOM (
+    roomID INT,
+    rName VARCHAR(50) NOT NULL,
+    capacity INT NOT NULL CHECK (capacity > 0),
+    description VARCHAR(255),
+    type VARCHAR(50) NOT NULL CHECK (type IN ('Online', 'Physical')),
+    PRIMARY KEY (roomID)
+);
+
+CREATE TABLE COUPON (
+    couponID VARCHAR(20),
+    percentage DECIMAL(5, 2) NOT NULL CHECK (percentage > 0 AND percentage <= 100),
+    PRIMARY KEY (couponID)
+);
+
+
+
+/*with the forreign keys now:*/
+CREATE TABLE COORDINATOR (
+    coordinatorID INT,
+    cFName VARCHAR(50) NOT NULL,
+    cLName VARCHAR(50) NOT NULL,
+    departmentID INT NOT NULL,
+    PRIMARY KEY (coordinatorID),
+    FOREIGN KEY (departmentID) REFERENCES DEPARTMENT(departmentID)
+        ON UPDATE CASCADE ON DELETE NO ACTION
+);
+
+CREATE TABLE COURSE (
+    courseID VARCHAR(15),
+    name VARCHAR(100) NOT NULL,
+    coordinatorID INT NOT NULL,
+    PRIMARY KEY (courseID),
+    FOREIGN KEY (coordinatorID) REFERENCES COORDINATOR(coordinatorID)
+        ON UPDATE CASCADE ON DELETE NO ACTION
+);
+
+CREATE TABLE TUTOR_COURSE (
+    tutorID INT,
+    courseID VARCHAR(15),
+    grade VARCHAR(5) NOT NULL,
+    PRIMARY KEY (tutorID, courseID),
+    FOREIGN KEY (tutorID) REFERENCES TUTOR(tutorID)
+        ON UPDATE CASCADE ON DELETE CASCADE,
+    FOREIGN KEY (courseID) REFERENCES COURSE(courseID)
+        ON UPDATE CASCADE ON DELETE CASCADE
+);
+
+CREATE TABLE TUTOR_AVAILABILITY (
+    tutorAvailabilityID INT,
+    day VARCHAR(15) NOT NULL,
+    startTime TIME NOT NULL,
+    endTime TIME NOT NULL,
+    tutorID INT NOT NULL,
+    PRIMARY KEY (tutorAvailabilityID),
+    FOREIGN KEY (tutorID) REFERENCES TUTOR(tutorID)
+        ON UPDATE CASCADE ON DELETE CASCADE
+);
+
+CREATE TABLE TUTORINGSESSION (
+    sessionID INT,
+    timeStart TIME NOT NULL,
+    timeEnd TIME NOT NULL,
+    sessionDate DATE NOT NULL,
+    tutorID INT NOT NULL,
+    courseID VARCHAR(15) NOT NULL,
+    roomID INT NOT NULL,
+    PRIMARY KEY (sessionID),
+    FOREIGN KEY (tutorID) REFERENCES TUTOR(tutorID)
+        ON UPDATE CASCADE ON DELETE NO ACTION,
+    FOREIGN KEY (courseID) REFERENCES COURSE(courseID)
+        ON UPDATE CASCADE ON DELETE NO ACTION,
+    FOREIGN KEY (roomID) REFERENCES ROOM(roomID)
+        ON UPDATE CASCADE ON DELETE NO ACTION
+);
+
+CREATE TABLE SESSION_FILE (
+    fileID INT,
+    fileName VARCHAR(100) NOT NULL,
+    fileURL VARCHAR(255) NOT NULL,
+    sessionID INT NOT NULL,
+    PRIMARY KEY (fileID),
+    FOREIGN KEY (sessionID) REFERENCES TUTORINGSESSION(sessionID)
+        ON UPDATE CASCADE ON DELETE CASCADE
+);
+
+CREATE TABLE STUDENTS_TUTORINGSESSION (
+    studentID INT,
+    sessionID INT,
+    ratingNbr INT CHECK (ratingNbr BETWEEN 1 AND 5),
+    reviewDescription VARCHAR(500),
+    PRIMARY KEY (studentID, sessionID),
+    FOREIGN KEY (studentID) REFERENCES STUDENT(studentID)
+        ON UPDATE CASCADE ON DELETE CASCADE,
+    FOREIGN KEY (sessionID) REFERENCES TUTORINGSESSION(sessionID)
+        ON UPDATE CASCADE ON DELETE CASCADE
+);
+
+CREATE TABLE PAYMENT (
+    paymentID INT,
+    paymentMethod VARCHAR(20) NOT NULL DEFAULT 'Cash'
+    CHECK (paymentMethod IN ('Cash', 'Whish', 'Card')),
+    transactionRef VARCHAR(50),
+    amount DECIMAL(8, 2) NOT NULL CHECK (amount >= 0),
+    paymentDate DATE NOT NULL,
+    studentID INT NOT NULL,
+    tutorID INT NOT NULL,
+    couponID VARCHAR(20),
+    sessionID INT NOT NULL,
+    PRIMARY KEY (paymentID),
+    FOREIGN KEY (studentID) REFERENCES STUDENT(studentID)
+        ON UPDATE CASCADE ON DELETE NO ACTION,
+    FOREIGN KEY (tutorID) REFERENCES TUTOR(tutorID)
+        ON UPDATE CASCADE ON DELETE NO ACTION,
+    FOREIGN KEY (couponID) REFERENCES COUPON(couponID)
+        ON UPDATE CASCADE ON DELETE SET NULL,
+    FOREIGN KEY (sessionID) REFERENCES TUTORINGSESSION(sessionID)
+        ON UPDATE CASCADE ON DELETE NO ACTION
+);

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LAU Tutoring - Admin</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Admin sign in (shown until the admin code is entered) -->
+<div id="loginView" class="login-box">
+    <h1>LAU Tutoring Admin</h1>
+    <p class="muted">Enter the admin code to continue.</p>
+    <form id="adminLoginForm">
+        <label for="adminCode">Admin code</label>
+        <input type="password" id="adminCode" required>
+        <button type="submit">Sign in</button>
+        <p id="errorMsg" class="error"></p>
+    </form>
+</div>
+
+<!-- Admin panel -->
+<div id="panelView" style="display: none">
+    <header>
+        <h1>LAU Tutoring - Admin</h1>
+        <div><span>Administrator</span> <button onclick="logout()">Sign out</button></div>
+    </header>
+
+    <main>
+        <div class="stats">
+            <div><b id="statRooms">0</b>Rooms</div>
+            <div><b id="statCoupons">0</b>Coupons</div>
+            <div><b id="statDepartments">0</b>Departments</div>
+            <div><b id="statStudents">0</b>Students</div>
+            <div><b id="statTutors">0</b>Tutors</div>
+            <div><b id="statCoordinators">0</b>Coordinators</div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" data-tab="roomsTab" onclick="showTab('roomsTab')">Rooms</button>
+            <button class="tab" data-tab="couponsTab" onclick="showTab('couponsTab')">Coupons</button>
+            <button class="tab" data-tab="departmentsTab" onclick="showTab('departmentsTab')">Departments</button>
+            <button class="tab" data-tab="studentsTab" onclick="showTab('studentsTab')">Students</button>
+            <button class="tab" data-tab="tutorsTab" onclick="showTab('tutorsTab')">Tutors</button>
+            <button class="tab" data-tab="coordinatorsTab" onclick="showTab('coordinatorsTab')">Coordinators</button>
+        </div>
+
+        <!-- Rooms -->
+        <section id="roomsTab" class="panel active">
+            <div class="box">
+                <h2>Add a room</h2>
+                <form id="roomForm">
+                    <div class="form-row">
+                        <div>
+                            <label for="roomName">Room name</label>
+                            <input id="roomName" placeholder="e.g. Bassil 905" required>
+                        </div>
+                        <div>
+                            <label for="roomType">Type</label>
+                            <select id="roomType">
+                                <option>Physical</option>
+                                <option>Online</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="roomCapacity">Capacity</label>
+                            <input type="number" id="roomCapacity" min="1" required>
+                        </div>
+                    </div>
+                    <label for="roomDescription">Description</label>
+                    <input id="roomDescription" placeholder="e.g. Room with projector, or Zoom link">
+                    <button type="submit">Add room</button>
+                </form>
+            </div>
+            <div class="box">
+                <h2>All rooms</h2>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>ID</th><th>Name</th><th>Type</th><th>Capacity</th><th>Description</th><th>Sessions</th><th></th></tr></thead>
+                        <tbody id="roomTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Coupons -->
+        <section id="couponsTab" class="panel">
+            <div class="box">
+                <h2>Add a coupon</h2>
+                <form id="couponForm">
+                    <div class="form-row">
+                        <div>
+                            <label for="couponCode">Coupon code</label>
+                            <input id="couponCode" maxlength="20" placeholder="e.g. FINALS15" required>
+                        </div>
+                        <div>
+                            <label for="couponPercent">Discount (%)</label>
+                            <input type="number" id="couponPercent" min="1" max="100" step="0.01" required>
+                        </div>
+                    </div>
+                    <button type="submit">Add coupon</button>
+                </form>
+            </div>
+            <div class="box">
+                <h2>All coupons</h2>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Code</th><th>Discount</th><th>Times used</th><th></th></tr></thead>
+                        <tbody id="couponTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Departments -->
+        <section id="departmentsTab" class="panel">
+            <div class="box">
+                <h2>Add a department</h2>
+                <form id="departmentForm">
+                    <label for="departmentName">Department name</label>
+                    <input id="departmentName" maxlength="100" required>
+                    <button type="submit">Add department</button>
+                </form>
+            </div>
+            <div class="box">
+                <h2>All departments</h2>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>ID</th><th>Name</th><th>Coordinators</th><th></th></tr></thead>
+                        <tbody id="departmentTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+        <!-- Students -->
+        <section id="studentsTab" class="panel">
+            <div class="box">
+                <h2>Add a student</h2>
+                <form id="studentForm">
+                    <div class="form-row">
+                        <div>
+                            <label for="studentID">Student ID</label>
+                            <input type="number" id="studentID" min="1" required>
+                        </div>
+                        <div>
+                            <label for="studentFName">First name</label>
+                            <input id="studentFName" maxlength="50" required>
+                        </div>
+                        <div>
+                            <label for="studentLName">Last name</label>
+                            <input id="studentLName" maxlength="50" required>
+                        </div>
+                    </div>
+                    <button type="submit">Add student</button>
+                </form>
+            </div>
+            <div class="box">
+                <h2>All students</h2>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>ID</th><th>Name</th><th>Bookings</th><th>Payments</th><th></th></tr></thead>
+                        <tbody id="studentTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tutors -->
+        <section id="tutorsTab" class="panel">
+            <div class="box">
+                <h2>Add a tutor</h2>
+                <form id="tutorForm">
+                    <div class="form-row">
+                        <div>
+                            <label for="tutorID">Tutor ID</label>
+                            <input type="number" id="tutorID" min="1" required>
+                        </div>
+                        <div>
+                            <label for="tutorFName">First name</label>
+                            <input id="tutorFName" maxlength="50" required>
+                        </div>
+                        <div>
+                            <label for="tutorLName">Last name</label>
+                            <input id="tutorLName" maxlength="50" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div>
+                            <label for="tutorMajor">Major</label>
+                            <input id="tutorMajor" maxlength="100" required>
+                        </div>
+                        <div>
+                            <label for="tutorGpa">GPA</label>
+                            <input type="number" id="tutorGpa" min="0" max="4" step="0.01" required>
+                        </div>
+                    </div>
+                    <button type="submit">Add tutor</button>
+                </form>
+            </div>
+            <div class="box">
+                <h2>All tutors</h2>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>ID</th><th>Name</th><th>Major</th><th>GPA</th><th>Sessions</th><th></th></tr></thead>
+                        <tbody id="tutorTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Coordinators -->
+        <section id="coordinatorsTab" class="panel">
+            <div class="box">
+                <h2>Add a coordinator</h2>
+                <form id="coordinatorForm">
+                    <div class="form-row">
+                        <div>
+                            <label for="coordinatorID">Coordinator ID</label>
+                            <input type="number" id="coordinatorID" min="1" required>
+                        </div>
+                        <div>
+                            <label for="coordinatorFName">First name</label>
+                            <input id="coordinatorFName" maxlength="50" required>
+                        </div>
+                        <div>
+                            <label for="coordinatorLName">Last name</label>
+                            <input id="coordinatorLName" maxlength="50" required>
+                        </div>
+                        <div>
+                            <label for="coordinatorDept">Department</label>
+                            <select id="coordinatorDept" required></select>
+                        </div>
+                    </div>
+                    <button type="submit">Add coordinator</button>
+                </form>
+            </div>
+            <div class="box">
+                <h2>All coordinators</h2>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>ID</th><th>Name</th><th>Department</th><th>Courses</th><th></th></tr></thead>
+                        <tbody id="coordinatorTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script src="js/common.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

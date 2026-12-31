@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LAU Tutoring - Coordinator</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+    <h1>LAU Tutoring - Coordinator</h1>
+    <div><span id="userName"></span> <button onclick="logout()">Sign out</button></div>
+</header>
+
+<main>
+    <p>Department: <b id="deptName"></b></p>
+
+    <div class="stats">
+        <div><b id="statCourses">0</b>Courses</div>
+        <div><b id="statTutors">0</b>Tutors</div>
+        <div><b id="statUpcoming">0</b>Upcoming sessions</div>
+        <div><b id="statBookings">0</b>Bookings</div>
+    </div>
+
+    <div class="tabs">
+        <button class="tab active" data-tab="sessionsTab" onclick="showTab('sessionsTab')">Sessions</button>
+        <button class="tab" data-tab="coursesTab" onclick="showTab('coursesTab')">Courses &amp; tutors</button>
+        <button class="tab" data-tab="availabilityTab" onclick="showTab('availabilityTab')">Tutor availability</button>
+    </div>
+
+    <!-- Sessions -->
+    <section id="sessionsTab" class="panel active">
+        <div class="box">
+            <h2>Schedule a session</h2>
+            <form id="scheduleForm">
+                <div class="form-row">
+                    <div>
+                        <label for="sCourse">Course</label>
+                        <select id="sCourse" required onchange="fillTutorSelect()"></select>
+                    </div>
+                    <div>
+                        <label for="sTutor">Tutor</label>
+                        <select id="sTutor" onchange="showTutorHours()"></select>
+                    </div>
+                    <div>
+                        <label for="sRoom">Room</label>
+                        <select id="sRoom" required></select>
+                    </div>
+                </div>
+                <p id="tutorHours" class="muted small"></p>
+                <div class="form-row">
+                    <div>
+                        <label for="sDate">Date</label>
+                        <input type="date" id="sDate" required>
+                    </div>
+                    <div>
+                        <label for="sStart">Start</label>
+                        <input type="time" id="sStart" required>
+                    </div>
+                    <div>
+                        <label for="sEnd">End</label>
+                        <input type="time" id="sEnd" required>
+                    </div>
+                </div>
+                <button type="submit">Schedule</button>
+            </form>
+        </div>
+        <div class="box">
+            <h2>Upcoming sessions</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Date</th><th>Time</th><th>Course</th><th>Tutor</th><th>Room</th><th>Booked</th><th></th></tr></thead>
+                    <tbody id="upcomingTable"></tbody>
+                </table>
+            </div>
+        </div>
+        <div class="box">
+            <h2>Past sessions</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Date</th><th>Time</th><th>Course</th><th>Tutor</th><th>Room</th><th>Booked</th></tr></thead>
+                    <tbody id="pastTable"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses & tutors -->
+    <section id="coursesTab" class="panel">
+        <div class="box">
+            <h2>Add a course</h2>
+            <form id="courseForm">
+                <div class="form-row">
+                    <div>
+                        <label for="newCourseID">Course code</label>
+                        <input id="newCourseID" placeholder="e.g. CSC 400" required>
+                    </div>
+                    <div>
+                        <label for="newCourseName">Course name</label>
+                        <input id="newCourseName" required>
+                    </div>
+                </div>
+                <button type="submit">Add course</button>
+            </form>
+        </div>
+        <div class="box">
+            <h2>Assign a tutor to a course</h2>
+            <form id="assignForm">
+                <div class="form-row">
+                    <div>
+                        <label for="aCourse">Course</label>
+                        <select id="aCourse" required></select>
+                    </div>
+                    <div>
+                        <label for="aTutor">Tutor</label>
+                        <select id="aTutor" required></select>
+                    </div>
+                    <div>
+                        <label for="aGrade">Grade in the course</label>
+                        <select id="aGrade">
+                            <option>A+</option><option>A</option><option>A-</option><option>B+</option><option>B</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit">Assign</button>
+            </form>
+        </div>
+        <div class="box">
+            <h2>My courses</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Code</th><th>Name</th><th>Tutors</th><th>Status</th></tr></thead>
+                    <tbody id="courseTable"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tutor availability -->
+    <section id="availabilityTab" class="panel">
+        <div class="box">
+            <h2>Availability of my tutors</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Tutor</th><th>Day</th><th>From</th><th>To</th></tr></thead>
+                    <tbody id="availabilityTable"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script src="js/common.js"></script>
+<script src="js/coordinator.js"></script>
+</body>
+</html>

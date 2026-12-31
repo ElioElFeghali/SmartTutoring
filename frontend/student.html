@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LAU Tutoring - Student</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+    <h1>LAU Tutoring - Student</h1>
+    <div><span id="userName"></span> <button onclick="logout()">Sign out</button></div>
+</header>
+
+<main>
+    <div class="stats">
+        <div><b id="statUpcoming">0</b>Upcoming sessions</div>
+        <div><b id="statAttended">0</b>Attended sessions</div>
+        <div><b id="statToReview">0</b>Waiting for review</div>
+        <div><b id="statPaid">$0.00</b>Total paid</div>
+    </div>
+
+    <div class="tabs">
+        <button class="tab active" data-tab="mySessions" onclick="showTab('mySessions')">My sessions</button>
+        <button class="tab" data-tab="book" onclick="showTab('book')">Book a session</button>
+        <button class="tab" data-tab="tutors" onclick="showTab('tutors')">Find a tutor</button>
+     <!--   <button class="tab" data-tab="profile" onclick="showTab('profile')">Profile</button> -->
+    </div>
+
+    <!-- My sessions -->
+    <section id="mySessions" class="panel active">
+        <div class="box">
+            <h2>Upcoming sessions</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Date</th><th>Time</th><th>Course</th><th>Tutor</th><th>Room</th><th>Files</th><th></th></tr></thead>
+                    <tbody id="upcomingTable"></tbody>
+                </table>
+            </div>
+        </div>
+        <div class="box">
+            <h2>Attended sessions</h2>
+            <p class="muted small">Give a rating from 1 to 5 and write a short review.</p>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Date</th><th>Course</th><th>Tutor</th><th>Files</th><th>Rating</th><th>Review</th><th></th></tr></thead>
+                    <tbody id="attendedTable"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Book a session -->
+    <section id="book" class="panel">
+        <div class="box">
+            <h2>Open sessions</h2>
+            <p class="muted small">Each session costs $30. Enter a coupon code before booking to get a discount.</p>
+            <label for="coupon">Coupon code (optional)</label>
+            <input id="coupon" placeholder="e.g. WELCOME10" style="max-width: 250px">
+            <div class="table-wrap" style="margin-top: 12px">
+                <table>
+                    <thead><tr><th>Date</th><th>Time</th><th>Course</th><th>Tutor</th><th>Room</th><th>Seats left</th><th></th></tr></thead>
+                    <tbody id="openTable"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <label for="payMethod">Payment method</label>
+        <select id="payMethod" style="max-width: 250px">
+            <option>Cash</option>
+            <option>Whish</option>
+            <option>Card</option>
+        </select>
+        <p class="muted small">For Whish, send the amount to 76 596 022 and enter the transaction reference.</p>
+        <label for="payRef">Transaction reference (Whish only)</label>
+        <input id="payRef" style="max-width: 250px">
+
+
+    </section>
+
+    
+    <!-- Find a tutor -->
+    <section id="tutors" class="panel">
+        <div class="box">
+            <h2>Find a tutor</h2>
+            <div class="form-row">
+                <div>
+                    <label for="filterCourse">Course</label>
+                    <select id="filterCourse" onchange="showTutors()"><option value="">All courses</option></select>
+                </div>
+                <div>
+                    <label for="filterDay">Available on</label>
+                    <select id="filterDay" onchange="showTutors()"><option value="">Any day</option></select>
+                </div>
+            </div>
+            <div class="table-wrap" style="margin-top: 12px">
+                <table>
+                    <thead><tr><th>Tutor</th><th>Major</th><th>GPA</th><th>Courses (grade)</th><th>Availability</th><th>Rating</th></tr></thead>
+                    <tbody id="tutorTable"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Profile -->
+<!--    <section id="profile" class="panel">
+        <div class="box" style="max-width: 400px">
+            <h2>My profile</h2>
+            <form id="profileForm">
+                <label for="fName">First name</label>
+                <input id="fName" required>
+                <label for="lName">Last name</label>
+                <input id="lName" required>
+                <button type="submit">Save</button>
+            </form>
+        </div>
+    </section> -->
+</main>
+
+<script src="js/common.js"></script>
+<script src="js/student.js"></script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LAU Tutoring - Tutor</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+    <h1>LAU Tutoring - Tutor</h1>
+    <div><span id="userName"></span> <button onclick="logout()">Sign out</button></div>
+</header>
+
+<main>
+    <div class="stats">
+        <div><b id="statUpcoming">0</b>Upcoming sessions</div>
+        <div><b id="statStudents">0</b>Students taught</div>
+        <div><b id="statRating">-</b>Average rating</div>
+        <div><b id="statEarned">$0.00</b>Total earned</div>
+    </div>
+
+    <div class="tabs">
+        <button class="tab active" data-tab="mySessions" onclick="showTab('mySessions')">My sessions</button>
+        <button class="tab" data-tab="availability" onclick="showTab('availability')">Availability</button>
+        <button class="tab" data-tab="reviews" onclick="showTab('reviews')">Reviews</button>
+    </div>
+
+    <!-- My sessions -->
+    <section id="mySessions" class="panel active">
+        <div class="box">
+            <h2>Upload a file for a session</h2>
+            <form id="uploadForm">
+                <div class="form-row">
+                    <div>
+                        <label for="uploadSession">Session</label>
+                        <select id="uploadSession" required></select>
+                    </div>
+                    <div>
+                        <label for="uploadFile">File</label>
+                        <input type="file" id="uploadFile" multiple required>
+                    </div>
+                </div>
+                <button type="submit">Upload</button>
+            </form>
+        </div>
+        <div class="box">
+            <h2>Upcoming sessions</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Date</th><th>Time</th><th>Course</th><th>Room</th><th>Students</th><th>Files</th></tr></thead>
+                    <tbody id="upcomingTable"></tbody>
+                </table>
+            </div>
+        </div>
+        <div class="box">
+            <h2>Past sessions</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Date</th><th>Time</th><th>Course</th><th>Room</th><th>Students (rating)</th><th>Files</th></tr></thead>
+                    <tbody id="pastTable"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Availability -->
+    <section id="availability" class="panel">
+        <div class="box">
+            <h2>Add availability</h2>
+            <form id="slotForm">
+                <label>Days</label>
+                <div id="dayChecks"></div>
+                <div class="form-row">
+                    <div>
+                        <label for="slotStart">From</label>
+                        <input type="time" id="slotStart" required>
+                    </div>
+                    <div>
+                        <label for="slotEnd">To</label>
+                        <input type="time" id="slotEnd" required>
+                    </div>
+                </div>
+                <button type="submit">Add</button>
+            </form>
+        </div>
+        <div class="box">
+            <h2>My weekly availability</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Day</th><th>From</th><th>To</th><th></th></tr></thead>
+                    <tbody id="slotTable"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews -->
+    <section id="reviews" class="panel">
+        <div class="box">
+            <h2>Reviews from students</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Date</th><th>Course</th><th>Student</th><th>Rating</th><th>Review</th></tr></thead>
+                    <tbody id="reviewTable"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script src="js/common.js"></script>
+<script src="js/tutor.js"></script>
+</body>
+</html>
